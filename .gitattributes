@@ -1,2 +1,11 @@
+# Automatically detect text files and convert line endings
 * text=auto
+
+# Always use LF line endings for shell scripts
+mvnw text eol=lf diff=bash
+
+# Always use CRLF line endings for batch files
 *.cmd text eol=crlf
+
+# Enable built-in patterns
+*.java diff=java
