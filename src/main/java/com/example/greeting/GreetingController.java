@@ -9,11 +9,10 @@ import java.util.concurrent.atomic.AtomicLong;
 @RestController
 class GreetingController {
 
-    private static final String TEMPLATE = "Hello, %s!";
     private final AtomicLong counter = new AtomicLong();
 
     @GetMapping("/greeting")
     Greeting greeting(@RequestParam(value = "name", defaultValue = "World") String name) {
-        return new Greeting(counter.incrementAndGet(), String.format(TEMPLATE, name));
+        return new Greeting(counter.incrementAndGet(), String.format("Hello, %s!", name));
     }
 }
